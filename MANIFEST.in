@@ -1,0 +1,13 @@
+include README.md LICENSE NOTICE pyproject.toml
+recursive-include nit_tui *.py *.tcss
+recursive-include tests *.py
+recursive-include scripts *.py
+prune .git
+prune .venv
+prune .sessions
+prune .nit-cache
+prune reports
+prune homework
+prune artifacts
+prune screenshots
+global-exclude __pycache__ *.py[cod] .DS_Store .env .env.* .nit-auth* *.enc *.key *.pem *.log

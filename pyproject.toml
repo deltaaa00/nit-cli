@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nit-tui"
+version = "0.1.0"
+description = "Keyboard-first terminal app for the NIT school diary"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "deltaaa00"}]
+requires-python = ">=3.11"
+keywords = ["nit", "school", "diary", "tui", "textual", "grades"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Education",
+]
+dependencies = [
+    "textual>=8.2,<9",
+    "cryptography>=44",
+    "keyring>=25",
+    "platformdirs>=4",
+    "nit-tools>=0.3.0,<0.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "build>=1.2", "twine>=6"]
+
+[project.urls]
+Homepage = "https://github.com/deltaaa00/nit-cli"
+Repository = "https://github.com/deltaaa00/nit-cli"
+Issues = "https://github.com/deltaaa00/nit-cli/issues"
+Changelog = "https://github.com/deltaaa00/nit-cli/releases"
+
+[project.scripts]
+nit-tui = "nit_tui.__main__:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["nit_tui*"]
+
+[tool.setuptools.package-data]
+nit_tui = ["*.tcss"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
