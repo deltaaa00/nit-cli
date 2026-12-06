@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://nit.school">
+    <img src="docs/assets/nit-logo.svg" alt="НІТ — Навчання і Технології" width="176" height="120">
+  </a>
+</p>
+
 # NIT TUI
 
 **Your school diary, in the terminal.**
