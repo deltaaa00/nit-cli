@@ -178,8 +178,9 @@ downloads are not implemented.
 
 ## Releases
 
-GitHub Actions runs tests on every push and pull request using the declared
-package dependencies. Publishing a GitHub Release triggers
+GitHub Actions runs tests on Python 3.12 on every push and pull request using
+the declared package dependencies. Release tests also run on Python 3.12.
+The package requires Python 3.11+, but CI currently tests only Python 3.12. Publishing a GitHub Release triggers
 the PyPI workflow, which checks the release version, runs tests, builds the
 distributions, and publishes through PyPI Trusted Publishing.
 

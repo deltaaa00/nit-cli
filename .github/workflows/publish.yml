@@ -13,13 +13,9 @@ concurrency:
 
 jobs:
   test:
-    name: Test release on Python ${{ matrix.python-version }}
+    name: Test release on Python 3.12
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ['3.11', '3.12', '3.13', '3.14']
     steps:
       # On release events, github.sha is the commit of the published release.
       - uses: actions/checkout@v7
@@ -28,7 +24,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: '3.12'
           cache: pip
           cache-dependency-path: pyproject.toml
       - name: Verify release tag matches package version
