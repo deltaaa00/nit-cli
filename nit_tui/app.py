@@ -436,6 +436,10 @@ class DiaryApp(App):
                                  ("Homework", lesson.homework or "—")):
                 details.append(f"{label}: ", style="#8d908c")
                 details.append(value + "\n", style="#bfc1bb")
+            homework_updated = getattr(lesson, "homework_updated_at", None)
+            if homework_updated is not None:
+                details.append("Homework added: ", style="#8d908c")
+                details.append(f"{homework_updated:%d %b %H:%M:%S}\n", style="#bfc1bb")
             if lesson.attachments:
                 details.append("Attachments: ", style="#8d908c")
                 details.append(", ".join(a.name for a in lesson.attachments) + "\n")

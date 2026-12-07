@@ -54,6 +54,10 @@ def lesson_text(day, lesson):
                          ("Homework", lesson.homework or "No homework assigned")):
         text.append(f"{label}: ", style="#8d908c")
         text.append(value + "\n", style="#bfc1bb")
+    homework_updated = getattr(lesson, "homework_updated_at", None)
+    if homework_updated is not None:
+        text.append("Homework added: ", style="#8d908c")
+        text.append(f"{homework_updated:%d %b %H:%M:%S}\n", style="#bfc1bb")
     if lesson.attachments:
         text.append("Attachments: ", style="#8d908c")
         text.append(", ".join(item.name for item in lesson.attachments) + "\n")
@@ -146,8 +150,6 @@ class WeekDiary(VerticalScroll):
         heading = self.selected.strftime('%A, %d %B %Y')
         if day is not None and day.lessons:
             heading += f'  ·  {len(day.lessons)} lessons'
-        if last_updated is not None:
-            heading += f'  ·  Homework updated: {last_updated:%d %b %H:%M:%S}'
         self.query_one('#diary-day-heading', Static).update(heading)
         if loading:
             await container.mount(Static('Loading this week…', classes='diary-message'))
