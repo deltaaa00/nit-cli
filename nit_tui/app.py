@@ -154,7 +154,7 @@ class DiaryApp(App):
             return None, None
         if self.view == "Diary":
             start = monday(self.selected_day)
-            return start, start + timedelta(days=6)
+            return start, start + timedelta(days=5)
         return period(self.query_one("#start", Input).value, self.query_one("#end", Input).value)
 
     def show_view(self, name):
@@ -342,7 +342,7 @@ class DiaryApp(App):
         diary.selected = self.selected_day
         covered = self._loaded_days_period and self._loaded_days_period[0] <= self.selected_day <= self._loaded_days_period[1]
         await diary.show_day(self.days, self.query_one("#search", Input).value,
-                             loading=self.busy and not covered)
+                             loading=self.busy and not covered, last_updated=self.source.last_updated)
         focused = self.focused
         if self.view == "Diary" and (focused is None or (focused.id == "search" and not focused.display)):
             diary.focus()
@@ -354,7 +354,7 @@ class DiaryApp(App):
         if monday(selected) != previous_week:
             self.load_data()
         self.query_one("#section-title", Static).update(
-            f"Diary   ·   {monday(selected):%d %b} – {monday(selected) + timedelta(days=6):%d %b %Y}")
+            f"Diary   ·   {monday(selected):%d %b} – {monday(selected) + timedelta(days=5):%d %b %Y}")
 
     def on_week_diary_day_chosen(self, event):
         self.select_day(event.day)

@@ -122,7 +122,7 @@ class WeekDiary(VerticalScroll):
             yield Button('Go', id='week-go')
             yield Button('Today', id='week-today')
         with Horizontal(id='week-days'):
-            for index in range(7):
+            for index in range(6):
                 yield Button('', id=f'weekday-{index}')
         yield Static('', id='diary-day-heading', markup=False)
         with VerticalScroll(id='day-lessons'):
@@ -132,13 +132,13 @@ class WeekDiary(VerticalScroll):
         self.selected = selected
         start = monday(selected)
         self.query_one('#week-date', Input).value = selected.isoformat()
-        for index in range(7):
+        for index in range(6):
             day = start + timedelta(days=index)
             button = self.query_one(f'#weekday-{index}', Button)
             button.label = day.strftime('%a\n%d %b')
             button.set_class(day == selected, 'selected-day')
 
-    async def show_day(self, days, query='', loading=False):
+    async def show_day(self, days, query='', loading=False, last_updated=None):
         self.update_week(self.selected)
         container = self.query_one('#day-lessons', VerticalScroll)
         await container.remove_children()
@@ -146,6 +146,8 @@ class WeekDiary(VerticalScroll):
         heading = self.selected.strftime('%A, %d %B %Y')
         if day is not None and day.lessons:
             heading += f'  ·  {len(day.lessons)} lessons'
+        if last_updated is not None:
+            heading += f'  ·  Homework updated: {last_updated:%d %b %H:%M:%S}'
         self.query_one('#diary-day-heading', Static).update(heading)
         if loading:
             await container.mount(Static('Loading this week…', classes='diary-message'))
@@ -171,7 +173,9 @@ class WeekDiary(VerticalScroll):
             self.post_message(self.DayChosen(monday(self.selected) + timedelta(days=int(button.rsplit('-', 1)[1]))))
 
     def action_previous_day(self):
-        self.post_message(self.DayChosen(self.selected - timedelta(days=1)))
+        step = 2 if self.selected.weekday() == 0 else 1
+        self.post_message(self.DayChosen(self.selected - timedelta(days=step)))
 
     def action_next_day(self):
-        self.post_message(self.DayChosen(self.selected + timedelta(days=1)))
+        step = 2 if self.selected.weekday() == 5 else 1
+        self.post_message(self.DayChosen(self.selected + timedelta(days=step)))

@@ -19,11 +19,13 @@ async def test_diary_selects_each_day_without_refetch_and_moves_by_week():
         assert app.query_one('#diary').display
         assert not app.query_one('#table').display
         start = monday(app.selected_day)
-        for index in range(7):
+        assert not app.query('#weekday-6')
+        for index in range(6):
             await pilot.click(f'#weekday-{index}')
             await pilot.pause(.04)
             assert app.selected_day == start + timedelta(days=index)
             assert len(app.query(LessonCard)) == (5 if index < 5 else 0)
+        assert 'Homework updated:' in str(app.query_one('#diary-day-heading', Static).render())
         assert demo.days.await_count == 1
         # Move forward one week, then return: the already fetched week is reused.
         await pilot.click('#next-month')
