@@ -66,7 +66,7 @@ async def test_switching_views_reuses_requests_and_restores_diary_period():
         from nit_tui.diary import monday
         week_start = monday(app.selected_day)
         app.query_one('#start', Input).value = week_start.isoformat()
-        app.query_one('#end', Input).value = (week_start + timedelta(days=6)).isoformat()
+        app.query_one('#end', Input).value = (week_start + timedelta(days=5)).isoformat()
         start = app.query_one('#start', Input).value
         for name in ('Grades', 'Homework', 'Schedule', 'Diary'):
             app.show_view(name)
