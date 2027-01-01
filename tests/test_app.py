@@ -26,7 +26,10 @@ async def test_demo_navigation_and_details():
             assert table.row_count == 5
             assert table.fixed_columns == 1
             table.focus()
-            await pilot.press('right', 'enter')
+            # The rolling seven-day window can start on a weekend.
+            start, _ = app.dates()
+            offset = 7 - start.weekday() if start.weekday() >= 5 else 0
+            await pilot.press(*(['right'] * (1 + offset)), 'enter')
             await pilot.pause()
             assert 'Topic:' in str(app.query_one('#details', Static).render())
             app.show_view('Homework')
